@@ -1,4 +1,4 @@
-// Copyright © 2018 NAME HERE <EMAIL ADDRESS>
+// Copyright © 2025 Todd Short <todd.short@me.com>
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,12 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package util
+package commands
 
 import (
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/tmshort/pjlink-go/pkg/pjlink"
 
@@ -87,7 +86,6 @@ func initConfig() {
 	viper.AddConfigPath(".")
 	viper.SetConfigType(defaultConfigFileType)
 	viper.SetConfigName(config)
-	fmt.Println("ConfigFile", viper.ConfigFileUsed())
 
 	// If a config file is found, read it in.
 	if err := viper.ReadInConfig(); err != nil {
@@ -95,7 +93,6 @@ func initConfig() {
 			panic(err)
 		}
 	}
-	fmt.Fprintln(os.Stderr, "Using config file:", viper.ConfigFileUsed())
 }
 
 func createProjector() *pjlink.Projector {
