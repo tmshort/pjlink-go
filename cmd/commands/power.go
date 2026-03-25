@@ -26,29 +26,32 @@ import (
 func power(cmd *cobra.Command, args []string) {
 	proj := createProjector()
 
-	if len(args) == 0 || (args[0] != pjlink.ON && args[0] != pjlink.OFF) {
-		fmt.Fprintf(os.Stderr, "must specify action: 'on' or 'off'\n")
-		os.Exit(1)
-	}
-	fmt.Fprintf(os.Stderr, "Powering %s projector...\n", args[0])
-
-	if args[0] == pjlink.ON {
-		err := proj.PowerOn()
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "%s", err.Error())
+	if len(args) == 1 {
+		if args[0] != pjlink.ON && args[0] != pjlink.OFF {
+			fmt.Fprintln(os.Stderr, "unknown argument", args[0])
+			os.Exit(1)
 		}
-	}
 
-	if args[0] == pjlink.OFF {
-		err := proj.PowerOff()
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "%s", err.Error())
+		if args[0] == pjlink.ON {
+			err := proj.PowerOn()
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err.Error())
+			}
 		}
+
+		if args[0] == pjlink.OFF {
+			err := proj.PowerOff()
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err.Error())
+			}
+		}
+	} else if len(args) > 0 {
+		fmt.Fprintln(os.Stderr, "unknown argument", args[0])
 	}
 
-	stat, err := proj.GetPowerStatus()
+	stat, err := proj.Power()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "%s", err.Error())
+		fmt.Fprintln(os.Stderr, err.Error())
 	} else {
 		printResponse(stat)
 	}

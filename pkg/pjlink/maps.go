@@ -1,5 +1,19 @@
 package pjlink
 
+var CommandToRequest = map[string]Request{
+	"power":     {Class: 1, Command: "POWR", Parameter: "?"},
+	"power-on":  {Class: 1, Command: "POWR", Parameter: "1"},
+	"power-off": {Class: 1, Command: "POWR", Parameter: "0"},
+
+	"query":          {Class: 1, Command: "AVMT", Parameter: "?"},
+	"video-mute-on":  {Class: 1, Command: "AVMT", Parameter: "11"},
+	"video-mute-off": {Class: 1, Command: "AVMT", Parameter: "10"},
+	"audio-mute-on":  {Class: 1, Command: "AVMT", Parameter: "21"},
+	"audio-mute-off": {Class: 1, Command: "AVMT", Parameter: "20"},
+	"av-mute-on":     {Class: 1, Command: "AVMT", Parameter: "31"},
+	"av-mute-off":    {Class: 1, Command: "AVMT", Parameter: "30"},
+}
+
 var HumanToRawCommands = map[string]string{
 	"power":        "POWR",
 	"input-list":   "INST",

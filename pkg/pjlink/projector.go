@@ -37,7 +37,7 @@ func NewProjector(ip, port, password string) *Projector {
 //--------------------------------------------------------------------------------------------------------------------//
 
 // --------------- Power ----------------------------------------------------------------------------------------------//
-func (pr *Projector) GetPowerStatus() (*Response, error) {
+func (pr *Projector) Power() (*Response, error) {
 	req := Request{
 		Class:     1,
 		Command:   "POWR",

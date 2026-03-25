@@ -19,15 +19,27 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
+
+	"github.com/tmshort/pjlink-go/pkg/pjlink"
 )
 
-func status(cmd *cobra.Command, args []string) {
-	fmt.Fprintf(os.Stderr, "Status of projector... \n")
+func lamps(cmd *cobra.Command, args []string) {
+	proj := createProjector()
+	info := []string{"lamp"}
 
-	stat, err := createProjector().GetPowerStatus()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "%s", err.Error())
-	} else {
-		printResponse(stat)
+	for _, i := range info {
+		p, ok := pjlink.HumanToRawCommands[i]
+		if !ok {
+			fmt.Fprintln(os.Stderr, "unknown property", i)
+			os.Exit(1)
+		}
+		response, err := proj.GetPropertyArray(p)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error retreiving property: %s: %v\n", i, err)
+			os.Exit(1)
+		}
+		for _, r := range response {
+			fmt.Println(i, r)
+		}
 	}
 }

@@ -27,12 +27,6 @@ func init() {
 	})
 
 	rootCmd.AddCommand(&cobra.Command{
-		Use:   "status",
-		Short: "Display status of Projector",
-		Run:   status,
-	})
-
-	rootCmd.AddCommand(&cobra.Command{
 		Use:   "power <on|off>",
 		Short: "Power projector on or off",
 		Run:   power,
@@ -46,6 +40,7 @@ func init() {
 	rootCmd.AddCommand(&cobra.Command{
 		Use:   "inputs",
 		Short: "List the projector inputs",
+		Run:   inputs,
 	})
 
 	rootCmd.AddCommand(&cobra.Command{
@@ -54,7 +49,7 @@ func init() {
 	})
 
 	rootCmd.AddCommand(&cobra.Command{
-		Use:   "umute <audio|video|all>",
+		Use:   "unmute <audio|video|all>",
 		Short: "Unmute the projector audio or video",
 	})
 
@@ -67,6 +62,7 @@ func init() {
 	rootCmd.AddCommand(&cobra.Command{
 		Use:   "lamps",
 		Short: "List projector lamps",
+		Run:   lamps,
 	})
 
 	rootCmd.AddCommand(&cobra.Command{

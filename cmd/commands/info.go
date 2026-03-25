@@ -28,7 +28,7 @@ func info(cmd *cobra.Command, args []string) {
 	info := args
 
 	if len(args) == 0 || (len(args) == 1 && args[0] == "all") {
-		info = []string{"name", "manufacturer", "mode", "version"}
+		info = []string{"name", "manufacturer", "model", "version"}
 	}
 
 	for _, i := range info {

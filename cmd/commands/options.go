@@ -61,7 +61,7 @@ func init() {
 }
 
 func setDefaults() {
-	viper.SetDefault("config", fmt.Sprintf("%s.%s", defaultConfigFileBase, defaultConfigFileType))
+	viper.SetDefault("config", defaultConfigFileBase)
 	viper.SetDefault("projectorip", "127.0.0.1")
 	viper.SetDefault("projectorport", "4352")
 	viper.SetDefault("password", "password")
